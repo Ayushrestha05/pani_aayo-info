@@ -2,10 +2,15 @@ import 'package:jaspr/dom.dart';
 
 @css
 List<StyleRule> get globalStyles => [
+      css('html', [
+        css('&').styles(raw: {'scroll-behavior': 'smooth'}),
+      ]),
       css('body', [
         css('&').styles(
           margin: Margin.all(Unit.zero),
           fontFamily: .list([
+            FontFamily('Plus Jakarta Sans'),
+            FontFamily('Noto Sans Devanagari'),
             FontFamily('-apple-system'),
             FontFamily('BlinkMacSystemFont'),
             FontFamily('Segoe UI'),
@@ -51,5 +56,15 @@ List<StyleRule> get globalStyles => [
       ]),
       css('li', [
         css('&').styles(margin: Margin.only(bottom: 0.5.rem)),
+      ]),
+      css.media(MediaQuery.raw('(prefers-reduced-motion: reduce)'), [
+        css('html').styles(raw: {'scroll-behavior': 'auto'}),
+        css('*, *::before, *::after').styles(
+          raw: {
+            'animation-duration': '0.01ms !important',
+            'animation-iteration-count': '1 !important',
+            'transition-duration': '0.01ms !important',
+          },
+        ),
       ]),
     ];
