@@ -1,0 +1,20 @@
+name: pani_aayo_info
+description: Pani Aayo! - Kathmandu Valley water distribution schedules, alerts, and live tap reports informational site
+version: 1.0.0
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  jaspr: ^0.24.0-beta.3
+  jaspr_router: ^0.10.0-beta.3
+
+jaspr:
+  mode: static
+
+dev_dependencies:
+  build_runner: ^2.15.1
+  build_web_compilers: ^4.4.19
+  jaspr_builder: ^0.24.0-beta.3
+  jaspr_cli: ^0.24.0-beta.3
+  lints: ^5.0.0
